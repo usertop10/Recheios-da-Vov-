@@ -14,7 +14,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { href: '/dashboard', Icon: Home, label: 'Principal' },
   { href: '/dashboard/tambem-quero', Icon: BookOpen, label: 'Também quero' },
-  { href: '#', Icon: Users, label: 'Comunidade' },
+  { href: '/dashboard/comunidade', Icon: Users, label: 'Comunidade' },
   { href: '#', Icon: HelpCircle, label: 'Ajuda' },
   { href: '#', Icon: Settings, label: 'Configurações' },
 ];
