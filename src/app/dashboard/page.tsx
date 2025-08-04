@@ -7,6 +7,7 @@ export default function DashboardPage() {
       <main className="w-full pb-[84px]">
         <h1 className="font-headline text-xl font-bold text-black text-center py-8 px-4">
           Bem-vinda ao seu Conteúdo Exclusivo
+          <span className="text-primary"> ✨</span>
         </h1>
         <ContentCards />
       </main>
