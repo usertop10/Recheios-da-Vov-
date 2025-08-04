@@ -15,21 +15,21 @@ interface CardData {
 const cardData: CardData[] = [
   {
     title: 'Meus Recheios',
-    image: { src: 'https://placehold.co/280x180.png', hint: 'cupcakes pink' },
+    image: { src: 'https://i.imgur.com/lv9AQym.png', hint: 'cupcakes pink' },
     buttonText: 'Acessar Conteúdo',
     Icon: Download,
     iconPosition: 'left',
   },
   {
     title: 'Meus Bônus',
-    image: { src: 'https://placehold.co/280x180.png', hint: 'cake decorated' },
+    image: { src: 'https://i.imgur.com/xzWA2Qa.png', hint: 'cake decorated' },
     buttonText: 'Acessar Conteúdo',
     Icon: Download,
     iconPosition: 'left',
   },
   {
     title: 'Você também prefere',
-    image: { src: 'https://placehold.co/280x180.png', hint: 'desserts pink' },
+    image: { src: 'https://i.imgur.com/zper7O0.png', hint: 'desserts pink' },
     buttonText: 'Quero Descobrir',
     Icon: ArrowRight,
     iconPosition: 'right',
