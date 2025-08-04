@@ -34,8 +34,8 @@ export default function ComunidadeWhatsapp() {
           src="https://i.imgur.com/cTPNyr6.png"
           alt="Comunidade do WhatsApp"
           width={600}
-          height={300}
-          className="w-full h-[300px] object-cover"
+          height={220}
+          className="w-full h-[220px] object-cover"
           data-ai-hint="community people chat"
         />
         <div className="p-6 text-center">
