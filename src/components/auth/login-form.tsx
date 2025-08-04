@@ -1,15 +1,30 @@
 "use client";
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
 import { Heart, Lock, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const handleLogin = () => {
+    toast({
+      title: 'Entrando...',
+      description: 'Estamos preparando seu acesso ao conteúdo exclusivo.',
+    });
+
+    // Aguarda um momento para a notificação aparecer antes de redirecionar
+    setTimeout(() => {
+      router.push('/dashboard');
+    }, 1000);
+  };
 
   return (
     <Card className="w-full max-w-md rounded-[16px] bg-white shadow-[0_4px_16px_rgba(0,0,0,0.1)] opacity-0 animate-fade-in">
@@ -35,11 +50,9 @@ export default function LoginForm() {
         </div>
       </CardContent>
       <CardFooter className="flex flex-col px-8 pb-8 pt-2 space-y-6">
-        <Link href="/dashboard" className="w-full">
-          <Button className="w-full h-[48px] bg-[#FF1493] hover:bg-[#E0137F] text-white font-bold text-base rounded-[12px] transition-colors duration-150">
-            Entrar
-          </Button>
-        </Link>
+        <Button onClick={handleLogin} className="w-full h-[48px] bg-[#FF1493] hover:bg-[#E0137F] text-white font-bold text-base rounded-[12px] transition-colors duration-150">
+          Entrar
+        </Button>
         <p className="font-body text-xs text-[#999999]">Desenvolvido com 💗 para você</p>
       </CardFooter>
     </Card>
