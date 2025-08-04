@@ -49,8 +49,8 @@ export default function ContentCards() {
             src={card.image.src}
             alt={card.title}
             width={280}
-            height={180}
-            className="w-full h-[180px] object-cover"
+            height={200}
+            className="w-full h-[200px] object-cover"
             data-ai-hint={card.image.hint}
           />
           <div className="px-4 pt-4 pb-6 flex flex-col items-center">
