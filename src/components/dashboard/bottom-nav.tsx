@@ -16,7 +16,7 @@ const navItems: NavItem[] = [
   { href: '/dashboard/tambem-quero', Icon: BookOpen, label: 'Também quero' },
   { href: '/dashboard/comunidade', Icon: MessageSquare, label: 'Comunidade' },
   { href: '/dashboard/ajuda', Icon: HelpCircle, label: 'Ajuda' },
-  { href: '#', Icon: Settings, label: 'Configurações' },
+  { href: '/dashboard/configuracoes', Icon: Settings, label: 'Configurações' },
 ];
 
 export default function BottomNav() {
