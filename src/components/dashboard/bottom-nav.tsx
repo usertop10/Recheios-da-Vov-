@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Home, BookOpen, MessageSquare, HelpCircle, Settings } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 
 interface NavItem {
   href: string;
@@ -22,13 +23,33 @@ const navItems: NavItem[] = [
 
 export default function BottomNav() {
   const pathname = usePathname();
-  const activeIndex = navItems.findIndex(item => pathname.startsWith(item.href));
+  const [activeIndex, setActiveIndex] = useState(-1);
+
+  useEffect(() => {
+    const newActiveIndex = navItems.findIndex(item => pathname === item.href);
+    // A special case for the root dashboard page
+    if (newActiveIndex === -1 && pathname === '/dashboard') {
+      setActiveIndex(0);
+    } else {
+      setActiveIndex(newActiveIndex);
+    }
+  }, [pathname]);
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-[80px] bg-white shadow-[0_-2px_8px_rgba(0,0,0,0.05)] flex justify-center items-center z-50">
       <div className="relative w-full max-w-md flex justify-around items-center px-2">
-        {navItems.map((item) => {
-          const isActive = pathname === item.href;
+        {activeIndex !== -1 && (
+          <motion.div
+            className="absolute h-[52px] w-[calc(100%/5)] bg-[#FF1493] rounded-[24px] z-0"
+            initial={false}
+            animate={{ 
+              x: `calc(${activeIndex} * 100%)`
+            }}
+            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+          />
+        )}
+        {navItems.map((item, index) => {
+          const isActive = activeIndex === index;
           return (
             <Link
               href={item.href}
@@ -40,21 +61,6 @@ export default function BottomNav() {
             </Link>
           );
         })}
-        {activeIndex !== -1 && (
-          <motion.div
-            className="absolute h-[52px] bg-[#FF1493] rounded-[24px] z-0"
-            initial={false}
-            animate={{ 
-              x: `${activeIndex * (100 / navItems.length)}%`,
-              width: `${100 / navItems.length}%`
-            }}
-            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            style={{
-              left: 0,
-              transform: `translateX(${activeIndex * (100 / navItems.length)}%)`
-            }}
-          />
-        )}
       </div>
     </nav>
   );
