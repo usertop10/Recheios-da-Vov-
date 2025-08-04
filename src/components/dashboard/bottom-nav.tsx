@@ -1,0 +1,42 @@
+"use client";
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Home, Heart, Users, HelpCircle, Settings } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+interface NavItem {
+  href: string;
+  Icon: LucideIcon;
+  label: string;
+}
+
+const navItems: NavItem[] = [
+  { href: '/dashboard', Icon: Home, label: 'Principal' },
+  { href: '#', Icon: Heart, label: 'Também quero' },
+  { href: '#', Icon: Users, label: 'Comunidade' },
+  { href: '#', Icon: HelpCircle, label: 'Ajuda' },
+  { href: '#', Icon: Settings, label: 'Configurações' },
+];
+
+export default function BottomNav() {
+  const pathname = usePathname();
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 h-[60px] bg-white shadow-[0_-2px_8px_rgba(0,0,0,0.05)] flex justify-around items-center z-50">
+      {navItems.map((item) => {
+        const isActive = pathname === item.href;
+        return (
+          <Link
+            href={item.href}
+            key={item.label}
+            className={`flex flex-col items-center justify-center gap-1 w-full h-full text-center ${isActive ? 'text-[#FF1493]' : 'text-[#666666]'}`}
+          >
+            <item.Icon className="h-6 w-6" />
+            <span className="text-xs font-body font-normal">{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
