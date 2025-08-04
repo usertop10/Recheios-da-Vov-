@@ -38,14 +38,14 @@ export default function ComunidadeWhatsapp() {
           className="w-full h-[220px] object-cover"
           data-ai-hint="community people chat"
         />
-        <div className="p-6">
+        <div className="p-6 text-center">
           <h2 className="font-headline text-xl font-bold text-black mb-2">
             Junte-se à Nossa Comunidade
           </h2>
           <p className="font-body text-base text-[#666666] mb-6">
             Um espaço exclusivo para compartilhar, aprender e crescer juntos!
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-left">
             {modules.map((mod, index) => (
               <div
                 key={index}
