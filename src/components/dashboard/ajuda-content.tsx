@@ -1,7 +1,6 @@
 "use client";
 
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { HelpCircle, Heart, Clock, MessageSquare, Mail, Phone } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -60,11 +59,11 @@ export default function AjudaContent() {
         </div>
       </Card>
 
-      <div>
+      <div className="w-full">
         <h2 className="font-headline text-lg font-bold text-black mb-4">
           Opções de Suporte Futuras
         </h2>
-        <div className="grid grid-cols-1 gap-4 w-full max-w-xl">
+        <div className="grid grid-cols-1 gap-4 w-full max-w-xl mx-auto">
           {supportOptions.map((option, index) => (
             <Card
               key={index}
