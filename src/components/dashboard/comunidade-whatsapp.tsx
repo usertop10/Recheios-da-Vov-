@@ -31,11 +31,11 @@ export default function ComunidadeWhatsapp() {
       </div>
       <Card className="w-full max-w-2xl rounded-[16px] bg-white shadow-[0_4px_16px_rgba(0,0,0,0.1)] p-0 overflow-hidden">
         <Image
-          src="https://i.imgur.com/xc2D6G0.png"
+          src="https://i.imgur.com/cTPNyr6.png"
           alt="Comunidade do WhatsApp"
           width={600}
           height={300}
-          className="w-full h-auto object-cover"
+          className="w-full h-[300px] object-cover"
           data-ai-hint="community people chat"
         />
         <div className="p-6 text-center">
