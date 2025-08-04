@@ -11,19 +11,19 @@ import { Heart, Lock, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
-  const { toast } = useToast();
+  const { toast, dismiss } = useToast();
   const router = useRouter();
 
   const handleLogin = () => {
-    toast({
-      title: 'Entrando...',
-      description: 'Estamos preparando seu acesso ao conteúdo exclusivo.',
+    const { id } = toast({
+      title: 'Entrando... Login... 🚀',
+      description: 'Estamos preparando seu acesso ao conteúdo exclusivo. ✨',
     });
 
-    // Aguarda um momento para a notificação aparecer antes de redirecionar
     setTimeout(() => {
       router.push('/dashboard');
-    }, 1000);
+      dismiss(id);
+    }, 2000);
   };
 
   return (
