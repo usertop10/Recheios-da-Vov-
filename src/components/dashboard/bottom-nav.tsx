@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, BookOpen, MessageSquare, HelpCircle, Settings } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface NavItem {
   href: string;
@@ -31,11 +32,12 @@ export default function BottomNav() {
             <Link
               href={item.href}
               key={item.href}
-              className={`flex flex-col items-center justify-center gap-1 text-center transition-all duration-300 w-[60px] h-[60px] ${
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 text-center transition-all duration-150 w-[60px] h-[60px] rounded-lg",
                 isActive
-                  ? 'text-primary font-bold'
-                  : 'text-[#666666] font-normal'
-              }`}
+                  ? 'text-primary'
+                  : 'text-[#666666] hover:text-primary/80'
+              )}
             >
               <item.Icon className={`h-6 w-6 transition-colors`} />
               <span className={`text-xs font-body transition-colors`}>{item.label}</span>
