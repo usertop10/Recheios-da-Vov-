@@ -22,6 +22,7 @@ const navItems: NavItem[] = [
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const activeIndex = navItems.findIndex(item => item.href === pathname);
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-[80px] bg-white shadow-[0_-2px_8px_rgba(0,0,0,0.05)] flex justify-center items-center z-50">
@@ -39,15 +40,17 @@ export default function BottomNav() {
             </Link>
           );
         })}
-        <motion.div
-          className="absolute h-[52px] bg-[#FF1493] rounded-[24px] z-0"
-          initial={false}
-          animate={{ 
-            x: `${(navItems.findIndex(item => item.href === pathname)) * (100 / navItems.length)}%`,
-            width: `${100 / navItems.length}%`
-          }}
-          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-        />
+        {activeIndex !== -1 && (
+          <motion.div
+            className="absolute h-[52px] bg-[#FF1493] rounded-[24px] z-0"
+            initial={false}
+            animate={{ 
+              x: `${activeIndex * (100 / navItems.length)}%`,
+              width: `${100 / navItems.length}%`
+            }}
+            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+          />
+        )}
       </div>
     </nav>
   );
