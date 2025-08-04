@@ -26,7 +26,7 @@ export default function BottomNav() {
     <nav className="fixed bottom-0 left-0 right-0 h-[80px] bg-white shadow-[0_-2px_8px_rgba(0,0,0,0.05)] flex justify-center items-center z-50">
       <div className="w-full max-w-md flex justify-around items-center px-2">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = (item.href === '/dashboard' && pathname === '/dashboard') || (item.href !== '/dashboard' && pathname.startsWith(item.href));
           return (
             <Link
               href={item.href}
