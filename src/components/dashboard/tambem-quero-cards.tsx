@@ -14,25 +14,25 @@ interface CardData {
 const cardData: CardData[] = [
   {
     title: 'Combo Sem Culpa – Receitas FIT',
-    image: { src: 'https://placehold.co/260x180.png', hint: 'fit recipes collage' },
+    image: { src: 'https://i.imgur.com/IJNuEWJ.png', hint: 'fit recipes collage' },
     buttonText: 'Ver produto',
     Icon: ExternalLink,
   },
   {
     title: 'Especialista em Morango do Amor',
-    image: { src: 'https://placehold.co/260x180.png', hint: 'strawberry decorated cake' },
+    image: { src: 'https://i.imgur.com/qMKDZkQ.png', hint: 'strawberry decorated cake' },
     buttonText: 'Ver produto',
     Icon: ExternalLink,
   },
   {
     title: 'Marmitas Lucrativas em casa',
-    image: { src: 'https://placehold.co/260x180.png', hint: 'stacked lunch boxes' },
+    image: { src: 'https://i.imgur.com/6bH7XAR.png', hint: 'stacked lunch boxes' },
     buttonText: 'Ver produto',
     Icon: ExternalLink,
   },
   {
     title: '+ de 150 receitas de Airfryer',
-    image: { src: 'https://placehold.co/260x180.png', hint: 'pink airfryer dishes' },
+    image: { src: 'https://i.imgur.com/PViLdEA.png', hint: 'pink airfryer dishes' },
     buttonText: 'Ver produto',
     Icon: ExternalLink,
   },
