@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, BookOpen, MessageSquare, HelpCircle, Settings } from 'lucide-react';
+import { Home, BookOpen, MessageSquare, Settings } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -16,7 +16,6 @@ const navItems: NavItem[] = [
   { href: '/dashboard', Icon: Home, label: 'Principal' },
   { href: '/dashboard/tambem-quero', Icon: BookOpen, label: 'Também quero' },
   { href: '/dashboard/comunidade', Icon: MessageSquare, label: 'Comunidade' },
-  { href: '/dashboard/ajuda', Icon: HelpCircle, label: 'Ajuda' },
   { href: '/dashboard/configuracoes', Icon: Settings, label: 'Configurações' },
 ];
 
@@ -33,7 +32,7 @@ export default function BottomNav() {
               href={item.href}
               key={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 text-center transition-all duration-150 w-[60px] h-[60px] rounded-lg",
+                "flex flex-col items-center justify-center gap-1 text-center transition-all duration-150 w-[70px] h-[60px] rounded-lg",
                 isActive
                   ? 'text-primary'
                   : 'text-[#666666] hover:text-primary/80'
