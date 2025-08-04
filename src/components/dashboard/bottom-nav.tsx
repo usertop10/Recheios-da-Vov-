@@ -31,7 +31,7 @@ export default function BottomNav() {
             <Link
               href={item.href}
               key={item.label}
-              className={`relative z-10 flex flex-col items-center justify-center gap-1 text-center transition-colors ${isActive ? 'bg-[#FFB6C1] text-white rounded-[12px] px-4 py-2' : 'w-[60px] h-[60px]'}`}
+              className={`flex flex-col items-center justify-center gap-1 text-center transition-all duration-300 ${isActive ? 'bg-[#FFB6C1] text-white rounded-[12px] px-4 py-2' : 'w-[60px] h-[60px] text-[#666666]'}`}
             >
               <item.Icon className={`h-6 w-6 transition-colors ${isActive ? 'text-white' : 'text-[#666666]'}`} />
               <span className={`text-xs font-body font-normal transition-colors ${isActive ? 'text-white' : 'text-[#666666]'}`}>{item.label}</span>
