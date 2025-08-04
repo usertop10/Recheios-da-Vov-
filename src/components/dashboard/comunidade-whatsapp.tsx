@@ -34,15 +34,15 @@ export default function ComunidadeWhatsapp() {
           src="https://i.imgur.com/xc2D6G0.png"
           alt="Comunidade do WhatsApp"
           width={600}
-          height={220}
-          className="w-full h-[220px] object-cover"
+          height={300}
+          className="w-full h-auto object-cover"
           data-ai-hint="community people chat"
         />
         <div className="p-6 text-center">
-          <h2 className="font-headline text-xl font-bold text-black mb-2">
+          <h2 className="font-headline text-xl font-bold text-black mb-2 text-center">
             Junte-se à Nossa Comunidade
           </h2>
-          <p className="font-body text-base text-[#666666] mb-6">
+          <p className="font-body text-base text-[#666666] mb-6 text-center">
             Um espaço exclusivo para compartilhar, aprender e crescer juntos!
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-left">
