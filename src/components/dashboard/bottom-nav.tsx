@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, BookOpen, MessageSquare, Settings } from 'lucide-react';
+import { Home, BookOpen, MessageSquare, Settings, HelpCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +16,7 @@ const navItems: NavItem[] = [
   { href: '/dashboard', Icon: Home, label: 'Principal' },
   { href: '/dashboard/tambem-quero', Icon: BookOpen, label: 'Também quero' },
   { href: '/dashboard/comunidade', Icon: MessageSquare, label: 'Comunidade' },
+  { href: '/dashboard/ajuda', Icon: HelpCircle, label: 'Ajuda' },
   { href: '/dashboard/configuracoes', Icon: Settings, label: 'Configurações' },
 ];
 
