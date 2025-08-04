@@ -15,7 +15,7 @@ const navItems: NavItem[] = [
   { href: '/dashboard', Icon: Home, label: 'Principal' },
   { href: '/dashboard/tambem-quero', Icon: BookOpen, label: 'Também quero' },
   { href: '/dashboard/comunidade', Icon: MessageSquare, label: 'Comunidade' },
-  { href: '#', Icon: HelpCircle, label: 'Ajuda' },
+  { href: '/dashboard/ajuda', Icon: HelpCircle, label: 'Ajuda' },
   { href: '#', Icon: Settings, label: 'Configurações' },
 ];
 
