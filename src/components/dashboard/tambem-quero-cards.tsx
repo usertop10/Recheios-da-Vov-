@@ -51,8 +51,8 @@ export default function TambemQueroCards() {
             src={card.image.src}
             alt={card.title}
             width={260}
-            height={180}
-            className="w-full h-[180px] object-cover"
+            height={260}
+            className="w-full h-[260px] object-cover"
             data-ai-hint={card.image.hint}
           />
           <div className="px-4 pt-4 pb-4 flex flex-col items-center">
