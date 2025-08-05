@@ -38,7 +38,7 @@ const cardData: CardData[] = [
 
 export default function ContentCards() {
   return (
-    <div className="flex flex-wrap justify-center items-start gap-y-6 sm:gap-x-8 px-4">
+    <div className="flex flex-wrap justify-center items-start gap-y-6 sm:gap-x-8 px-4 pb-8">
       {cardData.map((card, index) => (
         <Card
           key={card.title}
