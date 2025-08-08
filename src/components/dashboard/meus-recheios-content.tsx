@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { PlayCircle, X } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface Module {
   id: string;
@@ -57,9 +58,29 @@ export default function MeusRecheiosContent() {
     setActiveVideo(null);
   }
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
     <div className="flex flex-col md:flex-row gap-8 items-start justify-center min-h-[calc(100vh-200px)]">
-      <div className="w-full md:flex-1">
+      <motion.div 
+        className="w-full md:flex-1"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5 }}
+      >
         {activeVideo ? (
           <div className="aspect-video rounded-lg overflow-hidden shadow-lg sticky top-4">
             <iframe
@@ -84,13 +105,19 @@ export default function MeusRecheiosContent() {
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
 
-      <div className="w-full md:w-[400px]">
+      <motion.div 
+        className="w-full md:w-[400px]"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         <div className="space-y-4">
           {modules.map((module, index) => (
-            <div
+            <motion.div
               key={module.id}
+              variants={itemVariants}
               onClick={() => handleModuleClick(module.videoId)}
               className={`border-none bg-white p-4 rounded-2xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
                 activeVideo === module.videoId ? 'ring-2 ring-primary bg-pink-50' : ''
@@ -105,10 +132,10 @@ export default function MeusRecheiosContent() {
                   <p className="text-sm text-[#666666]">{module.subtitle}</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
