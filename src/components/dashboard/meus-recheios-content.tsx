@@ -52,7 +52,7 @@ const modules = [
 
 export default function MeusRecheiosContent() {
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-[400px]">
       <Accordion type="single" collapsible className="w-full space-y-4">
         {modules.map((module, index) => (
           <AccordionItem
