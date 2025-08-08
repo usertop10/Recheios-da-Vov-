@@ -12,27 +12,27 @@ interface Module {
 
 const modules: Module[] = [
   {
-    id: "item-2",
-    title: "Recheio Base Branca",
-    subtitle: "Módulo 2",
+    id: "item-1",
+    title: "RECHEIO DE NINHO E DE CHOCOLATE",
+    subtitle: "Módulo 1",
     videoId: "MmDofH2-ifU",
   },
   {
-    id: "item-3",
-    title: "Recheio Base de Chocolate",
-    subtitle: "Módulo 3",
+    id: "item-2",
+    title: "3 RECHEIOS ALPINOS",
+    subtitle: "Módulo 2",
     videoId: "10CJG3A3oPE",
   },
   {
-    id: "item-4",
-    title: "Recheio Ninho com Nutella",
-    subtitle: "Módulo 4",
+    id: "item-3",
+    title: "RECHEIO DE FERRERO ROCHER",
+    subtitle: "Módulo 3",
     videoId: "GsGJlUODOLw",
   },
   {
-    id: "item-5",
-    title: "Recheio de Pistache",
-    subtitle: "Módulo 5",
+    id: "item-4",
+    title: "RECHEIO BELGA",
+    subtitle: "Módulo 4",
     videoId: "odeQI4P9nsE",
   },
 ];
@@ -82,7 +82,7 @@ export default function MeusRecheiosContent() {
               <div className="w-full p-4 rounded-2xl">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0 h-10 w-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">
-                    {index + 2}
+                    {index + 1}
                   </div>
                   <div className="text-left">
                     <h3 className="text-base font-bold text-black">{module.title}</h3>
