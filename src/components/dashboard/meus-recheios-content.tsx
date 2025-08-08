@@ -27,7 +27,7 @@ const modules: Module[] = [
     title: "Boas-vindas",
     subtitle: "Módulo 1",
     lessons: [
-      { title: "Aula 1: Apresentação do Curso" },
+      { title: "Aula 1: Apresentação do Curso", videoId: "MmDofH2-ifU" },
       { title: "Aula 2: Materiais Necessários" },
       { title: "Aula 3: Dicas de Higiene" },
     ],
@@ -110,14 +110,13 @@ export default function MeusRecheiosContent() {
       </div>
 
       <div className="w-full md:w-[400px] md:order-2 order-1 flex-shrink-0">
-        <Accordion type="single" collapsible className="w-full space-y-4">
+        <div className="w-full space-y-4">
           {modules.map((module, index) => (
-            <AccordionItem
+            <div
               key={module.id}
-              value={module.id}
               className="border-none bg-white rounded-2xl shadow-sm"
             >
-              <AccordionTrigger className="w-full p-4 hover:no-underline rounded-2xl">
+              <div className="w-full p-4 rounded-2xl">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0 h-10 w-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">
                     {index + 1}
@@ -127,8 +126,8 @@ export default function MeusRecheiosContent() {
                     <p className="text-sm text-[#666666]">{module.subtitle}</p>
                   </div>
                 </div>
-              </AccordionTrigger>
-              <AccordionContent className="p-4 pt-0">
+              </div>
+              <div className="p-4 pt-0">
                 <ul className="space-y-2">
                   {module.lessons.map((lesson, lessonIndex) => (
                     <li
@@ -147,10 +146,10 @@ export default function MeusRecheiosContent() {
                     </li>
                   ))}
                 </ul>
-              </AccordionContent>
-            </AccordionItem>
+              </div>
+            </div>
           ))}
-        </Accordion>
+        </div>
       </div>
     </div>
   );
