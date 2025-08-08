@@ -23,16 +23,6 @@ interface Module {
 
 const modules: Module[] = [
   {
-    id: "item-1",
-    title: "Boas-vindas",
-    subtitle: "Módulo 1",
-    lessons: [
-      { title: "Aula 1: Apresentação do Curso", videoId: "MmDofH2-ifU" },
-      { title: "Aula 2: Materiais Necessários" },
-      { title: "Aula 3: Dicas de Higiene" },
-    ],
-  },
-  {
     id: "item-2",
     title: "Recheio Base Branca",
     subtitle: "Módulo 2",
@@ -64,15 +54,6 @@ const modules: Module[] = [
       { title: "Ver a aula em vídeo", videoId: "odeQI4P9nsE" },
     ],
   },
-  {
-    id: "item-6",
-    title: "Finalização e Bônus",
-    subtitle: "Módulo 6",
-    lessons: [
-        { title: "Aula 1: Montagem" },
-        { title: "Aula 2: Decoração" },
-    ]
-  }
 ];
 
 export default function MeusRecheiosContent() {
@@ -119,7 +100,7 @@ export default function MeusRecheiosContent() {
               <div className="w-full p-4 rounded-2xl">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0 h-10 w-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">
-                    {index + 1}
+                    {index + 2}
                   </div>
                   <div className="text-left">
                     <h3 className="text-base font-bold text-black">{module.title}</h3>
