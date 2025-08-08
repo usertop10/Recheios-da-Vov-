@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { PlayCircle } from "lucide-react";
 
 const modules = [
   {
@@ -23,8 +24,8 @@ const modules = [
     title: "Recheios Base",
     subtitle: "Módulo 2",
     lessons: [
-      { title: "Aula 1: Base Branca" },
-      { title: "Aula 2: Base de Chocolate" },
+      { title: "Aula 1: Base Branca", videoId: "MmDofH2-ifU" },
+      { title: "Aula 2: Base de Chocolate", videoId: "10CJG3A3oPE" },
       { title: "Aula 3: Variações" },
       { title: "Aula 4: Ponto correto" },
     ],
@@ -34,8 +35,8 @@ const modules = [
     title: "Recheios Especiais",
     subtitle: "Módulo 3",
     lessons: [
-      { title: "Aula 1: Ninho com Nutella" },
-      { title: "Aula 2: Pistache" },
+      { title: "Aula 1: Ninho com Nutella", videoId: "GsGJlUODOLw" },
+      { title: "Aula 2: Pistache", videoId: "odeQI4P9nsE" },
       { title: "Aula 3: Frutas Vermelhas" },
     ],
   },
@@ -72,11 +73,26 @@ export default function MeusRecheiosContent() {
               </div>
             </AccordionTrigger>
             <AccordionContent className="bg-white rounded-b-2xl shadow-sm p-4">
-              <ul className="space-y-3">
+              <ul className="space-y-4">
                 {module.lessons.map((lesson, lessonIndex) => (
-                  <li key={lessonIndex} className="flex items-center gap-3">
-                    <div className="h-2.5 w-2.5 bg-[#FFE5F0] rounded-full flex-shrink-0"></div>
-                    <span className="text-sm text-black">{lesson.title}</span>
+                  <li key={lessonIndex}>
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="h-2.5 w-2.5 bg-[#FFE5F0] rounded-full flex-shrink-0"></div>
+                      <span className="text-sm text-black font-medium">{lesson.title}</span>
+                    </div>
+                    {lesson.videoId && (
+                      <div className="aspect-video rounded-lg overflow-hidden">
+                        <iframe
+                          width="100%"
+                          height="100%"
+                          src={`https://www.youtube.com/embed/${lesson.videoId}`}
+                          title="YouTube video player"
+                          frameBorder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        ></iframe>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
