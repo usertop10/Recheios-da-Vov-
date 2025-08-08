@@ -115,9 +115,9 @@ export default function MeusRecheiosContent() {
             <AccordionItem
               key={module.id}
               value={module.id}
-              className="border-none"
+              className="border-none bg-white rounded-2xl shadow-sm"
             >
-              <AccordionTrigger className="w-full bg-white rounded-2xl shadow-sm p-4 hover:no-underline [&[data-state=open]]:rounded-b-none">
+              <AccordionTrigger className="w-full p-4 hover:no-underline rounded-2xl">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0 h-10 w-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">
                     {index + 1}
@@ -128,7 +128,7 @@ export default function MeusRecheiosContent() {
                   </div>
                 </div>
               </AccordionTrigger>
-              <AccordionContent className="bg-white rounded-b-2xl shadow-sm p-4">
+              <AccordionContent className="p-4 pt-0">
                 <ul className="space-y-2">
                   {module.lessons.map((lesson, lessonIndex) => (
                     <li
