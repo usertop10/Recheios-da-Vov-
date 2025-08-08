@@ -1,24 +1,13 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { PlayCircle } from 'lucide-react';
-
-interface Lesson {
-  title: string;
-  videoId?: string;
-}
 
 interface Module {
   id: string;
   title: string;
   subtitle: string;
-  lessons: Lesson[];
+  videoId: string;
 }
 
 const modules: Module[] = [
@@ -26,43 +15,33 @@ const modules: Module[] = [
     id: "item-2",
     title: "Recheio Base Branca",
     subtitle: "Módulo 2",
-    lessons: [
-      { title: "Ver a aula em vídeo", videoId: "MmDofH2-ifU" },
-    ],
+    videoId: "MmDofH2-ifU",
   },
   {
     id: "item-3",
     title: "Recheio Base de Chocolate",
     subtitle: "Módulo 3",
-    lessons: [
-      { title: "Ver a aula em vídeo", videoId: "10CJG3A3oPE" },
-    ],
+    videoId: "10CJG3A3oPE",
   },
   {
     id: "item-4",
     title: "Recheio Ninho com Nutella",
     subtitle: "Módulo 4",
-    lessons: [
-      { title: "Ver a aula em vídeo", videoId: "GsGJlUODOLw" },
-    ],
+    videoId: "GsGJlUODOLw",
   },
   {
     id: "item-5",
     title: "Recheio de Pistache",
     subtitle: "Módulo 5",
-    lessons: [
-      { title: "Ver a aula em vídeo", videoId: "odeQI4P9nsE" },
-    ],
+    videoId: "odeQI4P9nsE",
   },
 ];
 
 export default function MeusRecheiosContent() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
-  const handleLessonClick = (videoId?: string) => {
-    if (videoId) {
-      setActiveVideo(videoId);
-    }
+  const handleModuleClick = (videoId: string) => {
+    setActiveVideo(videoId);
   };
 
   return (
@@ -95,7 +74,10 @@ export default function MeusRecheiosContent() {
           {modules.map((module, index) => (
             <div
               key={module.id}
-              className="border-none bg-white rounded-2xl shadow-sm"
+              onClick={() => handleModuleClick(module.videoId)}
+              className={`border-none bg-white rounded-2xl shadow-sm cursor-pointer transition-colors hover:bg-pink-50 ${
+                activeVideo === module.videoId ? 'bg-pink-100' : ''
+              }`}
             >
               <div className="w-full p-4 rounded-2xl">
                 <div className="flex items-center gap-4">
@@ -107,26 +89,6 @@ export default function MeusRecheiosContent() {
                     <p className="text-sm text-[#666666]">{module.subtitle}</p>
                   </div>
                 </div>
-              </div>
-              <div className="p-4 pt-0">
-                <ul className="space-y-2">
-                  {module.lessons.map((lesson, lessonIndex) => (
-                    <li
-                      key={lessonIndex}
-                      onClick={() => handleLessonClick(lesson.videoId)}
-                      className={`flex items-center gap-3 p-2 rounded-lg transition-colors ${
-                        lesson.videoId ? 'cursor-pointer hover:bg-pink-50' : 'cursor-default'
-                      } ${activeVideo === lesson.videoId ? 'bg-pink-100' : ''}`}
-                    >
-                      {lesson.videoId ? (
-                         <PlayCircle className="h-5 w-5 text-primary flex-shrink-0" />
-                      ) : (
-                        <div className="h-2.5 w-2.5 bg-[#FFE5F0] rounded-full flex-shrink-0"></div>
-                      )}
-                      <span className="text-sm text-black font-medium">{lesson.title}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           ))}
