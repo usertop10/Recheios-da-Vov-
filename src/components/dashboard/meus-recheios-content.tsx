@@ -38,7 +38,7 @@ const modules: Module[] = [
 ];
 
 export default function MeusRecheiosContent() {
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<string | null>('MmDofH2-ifU');
 
   const handleModuleClick = (videoId: string) => {
     setActiveVideo(videoId);
