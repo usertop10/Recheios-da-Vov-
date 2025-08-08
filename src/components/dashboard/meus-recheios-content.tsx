@@ -45,7 +45,7 @@ export default function MeusRecheiosContent() {
   useEffect(() => {
     // Set the default video when the component mounts
     if (modules.length > 0) {
-      setActiveVideo("10CJG3A3oPE");
+      setActiveVideo(modules[0].videoId);
     }
   }, []);
 
@@ -69,7 +69,7 @@ export default function MeusRecheiosContent() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: -20 },
     visible: { opacity: 1, y: 0 },
   };
 
@@ -77,8 +77,8 @@ export default function MeusRecheiosContent() {
     <div className="flex flex-col md:flex-row gap-8 items-start justify-center min-h-[calc(100vh-200px)]">
       <motion.div 
         className="w-full md:flex-1"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         {activeVideo ? (
