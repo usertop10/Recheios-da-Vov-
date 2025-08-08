@@ -2,17 +2,18 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { PlayCircle, X } from 'lucide-react';
+import { PlayCircle, X, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface Module {
   id: string;
   title: string;
   subtitle: string;
-  videoId: string;
+  videoId?: string;
+  isEbook?: boolean;
 }
 
-const modules: Module[] = [
+const videoModules: Module[] = [
   {
     id: "item-1",
     title: "RECHEIO DE NINHO E DE CHOCOLATE",
@@ -39,23 +40,54 @@ const modules: Module[] = [
   },
 ];
 
+const ebookModules: Module[] = [
+    {
+        id: "ebook-1",
+        title: "E-book Recheios Clássicos",
+        subtitle: "Capítulo 1",
+        isEbook: true,
+    },
+    {
+        id: "ebook-2",
+        title: "E-book Recheios Especiais",
+        subtitle: "Capítulo 2",
+        isEbook: true,
+    },
+    {
+        id: "ebook-3",
+        title: "E-book Coberturas e Decorações",
+        subtitle: "Capítulo 3",
+        isEbook: true,
+    }
+];
+
 export default function MeusRecheiosContent() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [selectedModule, setSelectedModule] = useState<string | null>(null);
 
   useEffect(() => {
     // Set the default video when the component mounts
-    if (modules.length > 0) {
-      setActiveVideo(modules[0].videoId);
+    if (videoModules.length > 0) {
+      const firstVideoId = videoModules[0].videoId;
+      setActiveVideo(firstVideoId ?? null);
+      setSelectedModule(videoModules[0].id);
     }
   }, []);
 
-
-  const handleModuleClick = (videoId: string) => {
-    setActiveVideo(videoId);
+  const handleModuleClick = (module: Module) => {
+    if(module.videoId) {
+      setActiveVideo(module.videoId);
+      setSelectedModule(module.id);
+    } else {
+      // Handle e-book click if needed, for now it just selects it
+      setSelectedModule(module.id);
+      setActiveVideo(null); // Or show a placeholder for e-books
+    }
   };
 
   const handleClosePlayer = () => {
     setActiveVideo(null);
+    setSelectedModule(null);
   }
 
   const containerVariants = {
@@ -79,7 +111,7 @@ export default function MeusRecheiosContent() {
         className="w-full md:flex-1"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
       >
         {activeVideo ? (
           <div className="aspect-video rounded-lg overflow-hidden shadow-lg sticky top-4">
@@ -97,7 +129,7 @@ export default function MeusRecheiosContent() {
             </button>
           </div>
         ) : (
-          <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px]">
+          <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] sticky top-4">
             <div>
               <PlayCircle className="h-16 w-16 mx-auto mb-2 text-primary" />
               <p className="font-bold text-lg text-black">Selecione uma aula para começar</p>
@@ -114,17 +146,17 @@ export default function MeusRecheiosContent() {
         animate="visible"
       >
         <div className="space-y-4">
-          {modules.map((module, index) => (
+          {videoModules.map((module, index) => (
             <motion.div
               key={module.id}
               variants={itemVariants}
-              onClick={() => handleModuleClick(module.videoId)}
+              onClick={() => handleModuleClick(module)}
               className={`border-none bg-white p-4 rounded-2xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
-                activeVideo === module.videoId ? 'ring-2 ring-primary bg-pink-50' : ''
+                selectedModule === module.id ? 'ring-2 ring-primary bg-pink-50' : ''
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white font-bold transition-colors ${activeVideo === module.videoId ? 'bg-pink-600' : 'bg-primary'}`}>
+                <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
                   {index + 1}
                 </div>
                 <div className="text-left">
@@ -135,6 +167,39 @@ export default function MeusRecheiosContent() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div 
+            className="mt-12"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+        >
+            <h2 className="font-headline text-lg font-bold text-black text-center mb-4">
+                E-BOOK COM MAIS 100 RECEITAS COMPLETAS
+            </h2>
+            <div className="space-y-4">
+            {ebookModules.map((module) => (
+                <motion.div
+                key={module.id}
+                variants={itemVariants}
+                onClick={() => handleModuleClick(module)}
+                className={`border-none bg-white p-4 rounded-2xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+                    selectedModule === module.id ? 'ring-2 ring-primary bg-pink-50' : ''
+                }`}
+                >
+                <div className="flex items-center gap-4">
+                    <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
+                        <BookOpen size={20} />
+                    </div>
+                    <div className="text-left">
+                    <h3 className="text-base font-bold text-black">{module.title}</h3>
+                    <p className="text-sm text-[#666666]">{module.subtitle}</p>
+                    </div>
+                </div>
+                </motion.div>
+            ))}
+            </div>
+        </motion.div>
       </motion.div>
     </div>
   );
