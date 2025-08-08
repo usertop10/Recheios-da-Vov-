@@ -145,23 +145,23 @@ export default function MeusRecheiosContent() {
         initial="hidden"
         animate="visible"
       >
-        <div className="space-y-4">
+        <div className="space-y-2">
           {videoModules.map((module, index) => (
             <motion.div
               key={module.id}
               variants={itemVariants}
               onClick={() => handleModuleClick(module)}
-              className={`border-none bg-white p-4 rounded-2xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+              className={`border-none bg-white p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
                 selectedModule === module.id ? 'ring-2 ring-primary bg-pink-50' : ''
               }`}
             >
-              <div className="flex items-center gap-4">
-                <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
+              <div className="flex items-center gap-3">
+                <div className={`flex-shrink-0 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
                   {index + 1}
                 </div>
                 <div className="text-left">
-                  <h3 className="text-base font-bold text-black">{module.title}</h3>
-                  <p className="text-sm text-[#666666]">{module.subtitle}</p>
+                  <h3 className="text-sm font-bold text-black">{module.title}</h3>
+                  <p className="text-xs text-[#666666]">{module.subtitle}</p>
                 </div>
               </div>
             </motion.div>
@@ -169,31 +169,31 @@ export default function MeusRecheiosContent() {
         </div>
 
         <motion.div 
-            className="mt-12"
+            className="mt-6"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
         >
-            <h2 className="font-headline text-lg font-bold text-black text-center mb-4">
+            <h2 className="font-headline text-base font-bold text-black text-center mb-2">
                 E-BOOK COM MAIS 100 RECEITAS COMPLETAS
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-2">
             {ebookModules.map((module) => (
                 <motion.div
                 key={module.id}
                 variants={itemVariants}
                 onClick={() => handleModuleClick(module)}
-                className={`border-none bg-white p-4 rounded-2xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+                className={`border-none bg-white p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
                     selectedModule === module.id ? 'ring-2 ring-primary bg-pink-50' : ''
                 }`}
                 >
-                <div className="flex items-center gap-4">
-                    <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
-                        <BookOpen size={20} />
+                <div className="flex items-center gap-3">
+                    <div className={`flex-shrink-0 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
+                        <BookOpen size={18} />
                     </div>
                     <div className="text-left">
-                    <h3 className="text-base font-bold text-black">{module.title}</h3>
-                    <p className="text-sm text-[#666666]">{module.subtitle}</p>
+                    <h3 className="text-sm font-bold text-black">{module.title}</h3>
+                    <p className="text-xs text-[#666666]">{module.subtitle}</p>
                     </div>
                 </div>
                 </motion.div>
