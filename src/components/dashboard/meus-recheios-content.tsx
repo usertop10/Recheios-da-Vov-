@@ -6,12 +6,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PlayCircle } from "lucide-react";
 
 const modules = [
   {
     id: "item-1",
-    title: "Módulo de Boas-vindas",
+    title: "Boas-vindas",
     subtitle: "Módulo 1",
     lessons: [
       { title: "Aula 1: Apresentação do Curso" },
@@ -21,29 +20,40 @@ const modules = [
   },
   {
     id: "item-2",
-    title: "Recheios Base",
+    title: "Recheio Base Branca",
     subtitle: "Módulo 2",
     lessons: [
-      { title: "Aula 1: Base Branca", videoId: "MmDofH2-ifU" },
-      { title: "Aula 2: Base de Chocolate", videoId: "10CJG3A3oPE" },
-      { title: "Aula 3: Variações" },
-      { title: "Aula 4: Ponto correto" },
+      { title: "Aula em vídeo", videoId: "MmDofH2-ifU" },
     ],
   },
   {
     id: "item-3",
-    title: "Recheios Especiais",
+    title: "Recheio Base de Chocolate",
     subtitle: "Módulo 3",
     lessons: [
-      { title: "Aula 1: Ninho com Nutella", videoId: "GsGJlUODOLw" },
-      { title: "Aula 2: Pistache", videoId: "odeQI4P9nsE" },
-      { title: "Aula 3: Frutas Vermelhas" },
+      { title: "Aula em vídeo", videoId: "10CJG3A3oPE" },
     ],
   },
   {
     id: "item-4",
-    title: "Finalização e Bônus",
+    title: "Recheio Ninho com Nutella",
     subtitle: "Módulo 4",
+    lessons: [
+      { title: "Aula em vídeo", videoId: "GsGJlUODOLw" },
+    ],
+  },
+  {
+    id: "item-5",
+    title: "Recheio de Pistache",
+    subtitle: "Módulo 5",
+    lessons: [
+      { title: "Aula em vídeo", videoId: "odeQI4P9nsE" },
+    ],
+  },
+  {
+    id: "item-6",
+    title: "Finalização e Bônus",
+    subtitle: "Módulo 6",
     lessons: [
         { title: "Aula 1: Montagem" },
         { title: "Aula 2: Decoração" },
