@@ -14,7 +14,7 @@ export default function MeusRecheiosPage() {
           Meus Recheios
         </h1>
       </header>
-      <main className="w-full pb-[84px] pt-4 px-4 flex justify-end">
+      <main className="w-full pb-[84px] pt-4 px-4">
         <MeusRecheiosContent />
       </main>
       <BottomNav />
