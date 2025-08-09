@@ -77,7 +77,7 @@ const CardComponent = ({ card, index }: { card: CardData; index: number }) => (
 
 export default function ContentCards() {
   return (
-    <div className="flex flex-wrap justify-center items-start gap-6 px-4 pb-8">
+    <div className="flex flex-wrap justify-center items-start gap-y-8 sm:gap-x-6 px-4 pb-8">
       {cardData.map((card, index) => {
         if (card.href) {
           return (
