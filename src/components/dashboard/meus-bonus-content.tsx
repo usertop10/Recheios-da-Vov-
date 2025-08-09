@@ -2,8 +2,10 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { PlayCircle, X, BookOpen, Star } from 'lucide-react';
+import { PlayCircle, X, BookOpen, Star, Sheet } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 interface Module {
   id: string;
@@ -120,7 +122,7 @@ export default function MeusBonusContent() {
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${activeVideo}?rel=0`}
+              src={`https://www.youtube.com/embed/${activeVideo}`}
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -170,6 +172,20 @@ export default function MeusBonusContent() {
             </motion.div>
           ))}
         </div>
+      </motion.div>
+
+      <motion.div
+        className="w-full md:max-w-4xl text-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.4 }}
+      >
+        <a href="https://docs.google.com/spreadsheets/d/10THDwExwuaTDoSUtNpZXmNPMFWY2h78F/edit?gid=1808759713#gid=1808759713" target="_blank" rel="noopener noreferrer" className="inline-block w-full max-w-sm">
+          <Button className="w-full h-[48px] bg-primary hover:bg-primary/90 text-white font-bold text-base rounded-[12px] transition-colors duration-150">
+            <Sheet className="mr-2 h-5 w-5" />
+            TABELA DE PRECIFICAÇÃO AQUI 👇 !
+          </Button>
+        </a>
       </motion.div>
     </div>
   );
