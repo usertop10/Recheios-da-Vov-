@@ -1,4 +1,4 @@
-import MeusRecheiosContent from '@/components/dashboard/meus-recheios-content';
+import MeusBonusContent from '@/components/dashboard/meus-bonus-content';
 import BottomNav from '@/components/dashboard/bottom-nav';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -15,7 +15,7 @@ export default function MeusBonusPage() {
         </h1>
       </header>
       <main className="w-full pb-[84px] pt-4 px-4">
-        <MeusRecheiosContent />
+        <MeusBonusContent />
       </main>
       <BottomNav />
     </div>
