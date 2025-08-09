@@ -116,7 +116,7 @@ export default function MeusRecheiosContent() {
             ></iframe>
           </div>
         ) : activeEbook ? (
-            <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
+            <div className="w-full h-[600px] rounded-lg overflow-hidden shadow-lg">
                 <iframe
                     width="100%"
                     height="100%"
