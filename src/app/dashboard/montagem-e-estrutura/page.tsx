@@ -1,4 +1,4 @@
-import MeusRecheiosContent from '@/components/dashboard/meus-recheios-content';
+import MontagemEEstruturaContent from '@/components/dashboard/montagem-e-estrutura-content';
 import BottomNav from '@/components/dashboard/bottom-nav';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -15,7 +15,7 @@ export default function MontagemEEstruturaPage() {
         </h1>
       </header>
       <main className="w-full pb-[84px] pt-4 px-4">
-        <MeusRecheiosContent />
+        <MontagemEEstruturaContent />
       </main>
       <BottomNav />
     </div>
