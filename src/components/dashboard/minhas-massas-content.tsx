@@ -221,17 +221,17 @@ export default function MinhasMassasContent() {
               key={module.id}
               variants={itemVariants}
               onClick={() => handleModuleClick(module)}
-              className={`border-none bg-white p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                selectedModule === module.id ? 'ring-2 ring-pink-500 shadow-xl' : ''
+              className={`border-none p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+                selectedModule === module.id ? 'bg-primary shadow-xl text-white' : 'bg-white'
               }`}
             >
               <div className="flex items-center gap-3">
-                <div className={`flex-shrink-0 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold transition-colors ${selectedModule === module.id ? 'bg-pink-600' : 'bg-primary'}`}>
+                <div className={`flex-shrink-0 h-8 w-8 rounded-full flex items-center justify-center font-bold transition-colors ${selectedModule === module.id ? 'bg-white text-primary' : 'bg-primary text-white'}`}>
                   {index + 1}
                 </div>
                 <div className="text-left">
-                  <h3 className="text-sm font-bold text-black">{module.title}</h3>
-                  <p className="text-xs text-[#666666]">{module.subtitle}</p>
+                  <h3 className={`text-sm font-bold ${selectedModule === module.id ? 'text-white' : 'text-black'}`}>{module.title}</h3>
+                  <p className={`text-xs ${selectedModule === module.id ? 'text-pink-200' : 'text-[#666666]'}`}>{module.subtitle}</p>
                 </div>
               </div>
             </motion.div>
