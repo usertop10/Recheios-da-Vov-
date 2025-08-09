@@ -99,15 +99,15 @@ export default function MeusRecheiosContent() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row gap-8 items-start justify-center min-h-[calc(100vh-200px)]">
+    <div className="flex flex-col gap-8 items-center justify-start min-h-[calc(100vh-200px)]">
       <motion.div 
-        className="w-full md:flex-1"
+        className="w-full md:max-w-4xl"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         {activeVideo ? (
-          <div className="aspect-video rounded-lg overflow-hidden shadow-lg sticky top-4">
+          <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
             <iframe
               width="100%"
               height="100%"
@@ -119,7 +119,7 @@ export default function MeusRecheiosContent() {
             ></iframe>
           </div>
         ) : (
-          <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] sticky top-4">
+          <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] w-full">
             <div>
               <BookOpen className="h-16 w-16 mx-auto mb-2 text-primary" />
               <p className="font-bold text-lg text-black">Conteúdo do E-book</p>
@@ -130,7 +130,7 @@ export default function MeusRecheiosContent() {
       </motion.div>
 
       <motion.div 
-        className="w-full md:w-[400px]"
+        className="w-full md:max-w-4xl"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -140,14 +140,14 @@ export default function MeusRecheiosContent() {
             <span>VÍDEO AULA DOS RECHEIOS</span>
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
         </h2>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {videoModules.map((module, index) => (
             <motion.div
               key={module.id}
               variants={itemVariants}
               onClick={() => handleModuleClick(module)}
-              className={`border-none p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                selectedModule === module.id ? 'bg-primary shadow-xl text-white' : 'bg-white'
+              className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+                selectedModule === module.id ? 'bg-primary shadow-xl text-white border-primary' : 'bg-white border-transparent'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -174,14 +174,14 @@ export default function MeusRecheiosContent() {
                 <span className="whitespace-nowrap">E-BOOK COM MAIS 100 RECEITAS COMPLETAS</span>
                 <BookOpen className="h-4 w-4 text-primary" />
             </h2>
-            <div className="space-y-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {ebookModules.map((module) => (
                 <motion.div
                 key={module.id}
                 variants={itemVariants}
                 onClick={() => handleModuleClick(module)}
-                className={`border-none p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                    selectedModule === module.id ? 'bg-primary shadow-xl text-white' : 'bg-white'
+                className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+                    selectedModule === module.id ? 'bg-primary shadow-xl text-white border-primary' : 'bg-white border-transparent'
                 }`}
                 >
                 <div className="flex items-center gap-3">
