@@ -39,7 +39,7 @@ const cardData: CardData[] = [
   },
   {
     title: 'Meus Bônus 2',
-    image: { src: 'https://i.imgur.com/xzWA2Qa.png', hint: 'cake decorated' },
+    image: { src: 'https://i.imgur.com/u4Ewvi1.png', hint: 'cake decorated' },
     buttonText: 'Acessar Conteúdo',
     Icon: Download,
     iconPosition: 'left',
