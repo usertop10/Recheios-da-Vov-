@@ -33,7 +33,7 @@ const cardData: CardData[] = [
   },
   {
     title: 'Montagem e estrutura',
-    image: { src: 'https://i.imgur.com/u4Ewvi1.png', hint: 'cake decorated' },
+    image: { src: 'https://imgur.com/u4Ewvi1.png', hint: 'cake decorated' },
     buttonText: 'Acessar Conteúdo',
     Icon: ArrowRight,
     iconPosition: 'right',
@@ -51,7 +51,7 @@ const cardData: CardData[] = [
 
 const CardComponent = ({ card, index }: { card: CardData; index: number }) => (
   <Card
-    className="w-full max-w-[280px] bg-white rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.1)] p-0 overflow-hidden opacity-0 animate-fade-in"
+    className="w-[280px] bg-white rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.1)] p-0 overflow-hidden opacity-0 animate-fade-in"
     style={{ animationDelay: `${index * 150}ms` }}
   >
     <Image
