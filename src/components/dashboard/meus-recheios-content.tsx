@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { PlayCircle, X, BookOpen } from 'lucide-react';
+import { PlayCircle, X, BookOpen, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface Module {
@@ -135,8 +135,10 @@ export default function MeusRecheiosContent() {
         initial="hidden"
         animate="visible"
       >
-        <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase">
-            VÍDEO AULA DOS RECHEIOS
+        <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase flex items-center justify-center gap-2">
+            <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
+            <span>VÍDEO AULA DOS RECHEIOS</span>
+            <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
         </h2>
         <div className="space-y-2">
           {videoModules.map((module, index) => (
