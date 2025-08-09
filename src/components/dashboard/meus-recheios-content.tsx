@@ -116,15 +116,20 @@ export default function MeusRecheiosContent() {
             ></iframe>
           </div>
         ) : activeEbook ? (
-            <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
-                <iframe
-                    width="100%"
-                    height="100%"
-                    src={activeEbook}
-                    title="E-book"
-                    frameBorder="0"
-                    allowFullScreen
-                ></iframe>
+            <div>
+                 <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase">
+                    UZE O ZOOM PARA LER OU BAIXE
+                </h2>
+                <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
+                    <iframe
+                        width="100%"
+                        height="100%"
+                        src={activeEbook}
+                        title="E-book"
+                        frameBorder="0"
+                        allowFullScreen
+                    ></iframe>
+                </div>
             </div>
         ) : (
           <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] w-full">
@@ -181,13 +186,13 @@ export default function MeusRecheiosContent() {
                 <span className="whitespace-nowrap">E-BOOK COM MAIS 100 RECEITAS COMPLETAS</span>
                 <BookOpen className="h-4 w-4 text-primary" />
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div className="flex justify-center mt-4">
             {ebookModules.map((module) => (
                 <motion.div
                 key={module.id}
                 variants={itemVariants}
                 onClick={() => handleModuleClick(module)}
-                className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+                className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 w-full max-w-xs ${
                     selectedModule === module.id ? 'bg-primary shadow-xl text-white' : 'bg-white'
                 }`}
                 >
