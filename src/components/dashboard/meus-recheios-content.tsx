@@ -141,7 +141,7 @@ export default function MeusRecheiosContent() {
         initial="hidden"
         animate="visible"
       >
-        <h2 className="font-headline text-base font-bold text-black text-center mb-2">
+        <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase">
             vídeo aula dos recheios
         </h2>
         <div className="space-y-2">
