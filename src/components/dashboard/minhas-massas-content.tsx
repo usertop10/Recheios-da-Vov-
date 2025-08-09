@@ -122,6 +122,18 @@ const videoModules: Module[] = [
     subtitle: "Módulo 18",
     videoId: "F_aj-zigyKw",
   },
+  {
+    id: "item-19",
+    title: "BOLO NAPOLITANO",
+    subtitle: "Módulo 19",
+    videoId: "OXnysd7oA4Q",
+  },
+  {
+    id: "item-20",
+    title: "BOLO DE MARMORE",
+    subtitle: "Módulo 20",
+    videoId: "yJxDDIPIwPA",
+  },
 ];
 
 export default function MinhasMassasContent() {
