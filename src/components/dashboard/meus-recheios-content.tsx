@@ -118,7 +118,7 @@ export default function MeusRecheiosContent() {
         ) : activeEbook ? (
             <div>
                  <h2 className="font-headline text-base font-bold text-primary text-center mb-2 uppercase">
-                    UZE O ZOOM PARA LER OU BAIXE
+                    USE O ZOOM PARA LER OU BAIXE
                 </h2>
                 <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
                     <iframe
