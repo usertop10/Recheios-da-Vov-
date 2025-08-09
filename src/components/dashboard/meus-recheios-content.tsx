@@ -169,8 +169,10 @@ export default function MeusRecheiosContent() {
             initial="hidden"
             animate="visible"
         >
-            <h2 className="font-headline text-base font-bold text-black text-center mb-2">
-                E-BOOK COM MAIS 100 RECEITAS COMPLETAS
+            <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase flex items-center justify-center gap-2">
+                <BookOpen className="h-4 w-4 text-primary" />
+                <span>E-BOOK COM MAIS 100 RECEITAS COMPLETAS</span>
+                <BookOpen className="h-4 w-4 text-primary" />
             </h2>
             <div className="space-y-2">
             {ebookModules.map((module) => (
