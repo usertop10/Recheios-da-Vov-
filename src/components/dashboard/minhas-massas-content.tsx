@@ -128,7 +128,7 @@ export default function MinhasMassasContent() {
       >
         <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase flex items-center justify-center gap-2">
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
-            <span>VÍDEO AULA DOS RECHEIOS</span>
+            <span>VÍDEO AULA DAS MASSAS</span>
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
         </h2>
         <div className="space-y-2">
