@@ -2,8 +2,9 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { PlayCircle, X, BookOpen, Star } from 'lucide-react';
+import { PlayCircle, X, BookOpen, Star, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
 
 interface Module {
   id: string;
@@ -116,11 +117,8 @@ export default function MeusRecheiosContent() {
             ></iframe>
           </div>
         ) : activeEbook ? (
-            <div>
-                 <h2 
-                    className="font-headline text-base font-bold text-primary text-center mb-2 uppercase"
-                    style={{ textShadow: '1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000' }}
-                >
+            <div className="text-center">
+                 <h2 className="font-headline text-base font-bold text-primary text-center mb-2 uppercase">
                     USE O ZOOM PARA LER OU BAIXE
                 </h2>
                 <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
@@ -133,6 +131,12 @@ export default function MeusRecheiosContent() {
                         allowFullScreen
                     ></iframe>
                 </div>
+                 <a href={activeEbook} target="_blank" rel="noopener noreferrer" download className="mt-4 inline-block w-full max-w-xs">
+                    <Button className="w-full h-[48px] bg-primary hover:bg-primary/90 text-white font-bold text-base rounded-[12px] transition-colors duration-150">
+                        <Download className="mr-2 h-5 w-5" />
+                        BAIXE O E-BOOK AQUI 👇 !!
+                    </Button>
+                </a>
             </div>
         ) : (
           <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] w-full">
