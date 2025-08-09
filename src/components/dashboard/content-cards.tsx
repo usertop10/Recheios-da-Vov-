@@ -37,6 +37,13 @@ const cardData: CardData[] = [
     Icon: Download,
     iconPosition: 'left',
   },
+  {
+    title: 'Meus Bônus 2',
+    image: { src: 'https://i.imgur.com/xzWA2Qa.png', hint: 'cake decorated' },
+    buttonText: 'Acessar Conteúdo',
+    Icon: Download,
+    iconPosition: 'left',
+  },
 ];
 
 const CardComponent = ({ card, index }: { card: CardData; index: number }) => (
@@ -54,7 +61,7 @@ const CardComponent = ({ card, index }: { card: CardData; index: number }) => (
     />
     <div className="px-4 pt-2 pb-4 flex flex-col items-center">
       <h2 className="font-headline text-base font-bold text-black">
-        {card.title}
+        {card.title === 'Meus Bônus 2' ? 'Meus Bônus' : card.title}
       </h2>
       <Button className="mt-4 gap-2 h-[40px] bg-[#FF1493] hover:bg-[#E0137F] text-white text-sm font-bold rounded-[12px] px-4 transition-colors duration-150">
         {card.iconPosition === 'left' && <card.Icon className="h-4 w-4" />}
