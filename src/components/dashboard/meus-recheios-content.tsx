@@ -142,7 +142,7 @@ export default function MeusRecheiosContent() {
         animate="visible"
       >
         <h2 className="font-headline text-base font-bold text-black text-center mb-2">
-            MÓDULOS EM VÍDEO
+            vídeo aula dos recheios
         </h2>
         <div className="space-y-2">
           {videoModules.map((module, index) => (
