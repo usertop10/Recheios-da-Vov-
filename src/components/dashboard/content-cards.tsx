@@ -32,7 +32,7 @@ const cardData: CardData[] = [
     href: '/dashboard/minhas-massas',
   },
   {
-    title: 'Montagem e estrutura',
+    title: 'Montagem, Estrutura e Dicas',
     image: { src: 'https://imgur.com/u4Ewvi1.png', hint: 'cake decorated' },
     buttonText: 'Acessar Conteúdo',
     Icon: ArrowRight,

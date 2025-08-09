@@ -11,7 +11,7 @@ export default function MontagemEEstruturaPage() {
           <ArrowLeft className="h-6 w-6 text-black" />
         </Link>
         <h1 className="font-headline text-xl font-bold text-black text-center flex-1">
-          Montagem e Estrutura
+          Montagem, Estrutura e Dicas
         </h1>
       </header>
       <main className="w-full pb-[84px] pt-4 px-4">
