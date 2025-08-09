@@ -29,20 +29,23 @@ const cardData: CardData[] = [
     buttonText: 'Quero Descobrir',
     Icon: ArrowRight,
     iconPosition: 'right',
+    href: '/dashboard/minhas-massas',
   },
   {
     title: 'Montagem e estrutura',
     image: { src: 'https://i.imgur.com/u4Ewvi1.png', hint: 'cake decorated' },
     buttonText: 'Acessar Conteúdo',
-    Icon: Download,
-    iconPosition: 'left',
+    Icon: ArrowRight,
+    iconPosition: 'right',
+    href: '/dashboard/montagem-e-estrutura',
   },
   {
     title: 'Meus Bônus',
     image: { src: 'https://i.imgur.com/xzWA2Qa.png', hint: 'cake decorated' },
     buttonText: 'Acessar Conteúdo',
-    Icon: Download,
-    iconPosition: 'left',
+    Icon: ArrowRight,
+    iconPosition: 'right',
+    href: '/dashboard/meus-bonus',
   },
 ];
 
