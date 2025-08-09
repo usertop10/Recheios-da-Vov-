@@ -140,7 +140,7 @@ export default function MeusRecheiosContent() {
             <span>VÍDEO AULA DOS RECHEIOS</span>
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-1 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {videoModules.map((module, index) => (
             <motion.div
               key={module.id}
