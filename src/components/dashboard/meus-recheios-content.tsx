@@ -147,7 +147,7 @@ export default function MeusRecheiosContent() {
               variants={itemVariants}
               onClick={() => handleModuleClick(module)}
               className={`border-none bg-white p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                selectedModule === module.id ? 'ring-2 ring-primary bg-pink-50' : ''
+                selectedModule === module.id ? 'ring-2 ring-pink-500 shadow-xl' : ''
               }`}
             >
               <div className="flex items-center gap-3">
@@ -181,7 +181,7 @@ export default function MeusRecheiosContent() {
                 variants={itemVariants}
                 onClick={() => handleModuleClick(module)}
                 className={`border-none bg-white p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                    selectedModule === module.id ? 'ring-2 ring-primary bg-pink-50' : ''
+                    selectedModule === module.id ? 'ring-2 ring-pink-500 shadow-xl' : ''
                 }`}
                 >
                 <div className="flex items-center gap-3">
