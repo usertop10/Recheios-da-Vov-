@@ -10,6 +10,7 @@ interface Module {
   title: string;
   videoId?: string;
   isEbook?: boolean;
+  ebookUrl?: string;
 }
 
 const videoModules: Module[] = [
@@ -50,11 +51,13 @@ const ebookModules: Module[] = [
         id: "ebook-1",
         title: "E-book Recheios Clássicos",
         isEbook: true,
+        ebookUrl: "https://heyzine.com/flip-book/c6dd8094c6.html"
     }
 ];
 
 export default function MeusRecheiosContent() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeEbook, setActiveEbook] = useState<string | null>(null);
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
 
   useEffect(() => {
@@ -62,16 +65,18 @@ export default function MeusRecheiosContent() {
       const firstVideoId = videoModules[0].videoId;
       setActiveVideo(firstVideoId ?? null);
       setSelectedModule(videoModules[0].id);
+      setActiveEbook(null);
     }
   }, []);
 
   const handleModuleClick = (module: Module) => {
+    setSelectedModule(module.id);
     if(module.videoId) {
       setActiveVideo(module.videoId);
-      setSelectedModule(module.id);
-    } else {
-      setSelectedModule(module.id);
+      setActiveEbook(null);
+    } else if (module.isEbook && module.ebookUrl) {
       setActiveVideo(null); 
+      setActiveEbook(module.ebookUrl);
     }
   };
 
@@ -103,13 +108,24 @@ export default function MeusRecheiosContent() {
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${activeVideo}?rel=0`}
+              src={`https://www.youtube.com/embed/${activeVideo}`}
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             ></iframe>
           </div>
+        ) : activeEbook ? (
+            <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
+                <iframe
+                    width="100%"
+                    height="100%"
+                    src={activeEbook}
+                    title="E-book"
+                    frameBorder="0"
+                    allowFullScreen
+                ></iframe>
+            </div>
         ) : (
           <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] w-full">
             <div>
@@ -139,7 +155,7 @@ export default function MeusRecheiosContent() {
               variants={itemVariants}
               onClick={() => handleModuleClick(module)}
               className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                selectedModule === module.id ? 'bg-primary shadow-xl text-white border-primary-dark' : 'bg-white border-transparent'
+                selectedModule === module.id ? 'bg-primary shadow-xl text-white' : 'bg-white'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -172,7 +188,7 @@ export default function MeusRecheiosContent() {
                 variants={itemVariants}
                 onClick={() => handleModuleClick(module)}
                 className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                    selectedModule === module.id ? 'bg-primary shadow-xl text-white border-primary-dark' : 'bg-white border-transparent'
+                    selectedModule === module.id ? 'bg-primary shadow-xl text-white' : 'bg-white'
                 }`}
                 >
                 <div className="flex items-center gap-3">
