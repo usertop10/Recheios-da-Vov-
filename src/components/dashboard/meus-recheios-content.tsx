@@ -38,6 +38,12 @@ const videoModules: Module[] = [
     subtitle: "Módulo 4",
     videoId: "odeQI4P9nsE",
   },
+  {
+    id: "item-5",
+    title: "RECHEIOS BÁSICOS",
+    subtitle: "Módulo 5",
+    videoId: "WI3WY_g1BC0",
+  },
 ];
 
 const ebookModules: Module[] = [
