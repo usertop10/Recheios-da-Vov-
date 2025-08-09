@@ -58,6 +58,12 @@ const ebookModules: Module[] = [
         title: "E-book Coberturas e Decorações",
         subtitle: "Capítulo 3",
         isEbook: true,
+    },
+    {
+        id: "ebook-4",
+        title: "E-book Bônus: Marketing para Confeitaria",
+        subtitle: "Capítulo 4",
+        isEbook: true,
     }
 ];
 
@@ -66,7 +72,6 @@ export default function MeusRecheiosContent() {
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
 
   useEffect(() => {
-    // Set the default video when the component mounts
     if (videoModules.length > 0) {
       const firstVideoId = videoModules[0].videoId;
       setActiveVideo(firstVideoId ?? null);
@@ -79,16 +84,10 @@ export default function MeusRecheiosContent() {
       setActiveVideo(module.videoId);
       setSelectedModule(module.id);
     } else {
-      // Handle e-book click if needed, for now it just selects it
       setSelectedModule(module.id);
-      setActiveVideo(null); // Or show a placeholder for e-books
+      setActiveVideo(null); 
     }
   };
-
-  const handleClosePlayer = () => {
-    setActiveVideo(null);
-    setSelectedModule(null);
-  }
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -124,16 +123,13 @@ export default function MeusRecheiosContent() {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             ></iframe>
-             <button onClick={handleClosePlayer} className="absolute top-2 right-2 bg-black/50 text-white rounded-full p-1.5 hover:bg-black/80 transition-colors z-10">
-              <X size={20} />
-            </button>
           </div>
         ) : (
           <div className="flex items-center justify-center text-center text-gray-500 p-8 rounded-lg bg-white/50 h-full min-h-[400px] sticky top-4">
             <div>
-              <PlayCircle className="h-16 w-16 mx-auto mb-2 text-primary" />
-              <p className="font-bold text-lg text-black">Selecione uma aula para começar</p>
-              <p className="text-sm text-gray-600">Escolha um dos módulos para assistir ao vídeo.</p>
+              <BookOpen className="h-16 w-16 mx-auto mb-2 text-primary" />
+              <p className="font-bold text-lg text-black">Conteúdo do E-book</p>
+              <p className="text-sm text-gray-600">Acesse o material completo para download.</p>
             </div>
           </div>
         )}
@@ -145,6 +141,9 @@ export default function MeusRecheiosContent() {
         initial="hidden"
         animate="visible"
       >
+        <h2 className="font-headline text-base font-bold text-black text-center mb-2">
+            MÓDULOS EM VÍDEO
+        </h2>
         <div className="space-y-2">
           {videoModules.map((module, index) => (
             <motion.div
@@ -169,7 +168,7 @@ export default function MeusRecheiosContent() {
         </div>
 
         <motion.div 
-            className="mt-6"
+            className="mt-4"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
