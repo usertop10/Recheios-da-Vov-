@@ -63,7 +63,7 @@ const CardComponent = ({ card, index }: { card: CardData; index: number }) => (
       data-ai-hint={card.image.hint}
     />
     <div className="px-4 pt-2 pb-4 flex flex-col items-center">
-      <h2 className="font-headline text-base font-bold text-black">
+      <h2 className="font-headline text-base font-bold text-black h-12 flex items-center text-center">
         {card.title}
       </h2>
       <Button className="mt-4 gap-2 h-[40px] bg-[#FF1493] hover:bg-[#E0137F] text-white text-sm font-bold rounded-[12px] px-4 transition-colors duration-150">
