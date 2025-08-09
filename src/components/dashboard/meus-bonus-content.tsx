@@ -110,7 +110,7 @@ export default function MeusBonusContent() {
   };
 
   return (
-    <div className="flex flex-col gap-8 items-center justify-start min-h-[calc(100vh-200px)] pb-8">
+    <div className="flex flex-col gap-8 items-center justify-start min-h-[calc(100vh-200px)]">
       <motion.div 
         className="w-full md:max-w-4xl"
         initial={{ opacity: 0, y: -20 }}
@@ -175,12 +175,12 @@ export default function MeusBonusContent() {
       </motion.div>
 
       <motion.div
-        className="w-full md:max-w-4xl text-center"
+        className="w-full md:max-w-4xl text-center pb-8"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <a href="https://docs.google.com/spreadsheets/d/10THDwExwuaTDoSUtNpZXmNPMFWY2h78F/edit?gid=1808759713#gid=1808759713" target="_blank" rel="noopener noreferrer" className="inline-block w-full max-w-sm">
+        <a href="https://docs.google.com/spreadsheets/d/1nBODak9rgl05KKnfl7OGccO5cC1x2UxR/edit?gid=1808759713#gid=1808759713" target="_blank" rel="noopener noreferrer" className="inline-block w-full max-w-sm">
           <Button className="w-full h-[48px] bg-primary hover:bg-primary/90 text-white font-bold text-base rounded-[12px] transition-colors duration-150">
             <Sheet className="mr-2 h-5 w-5" />
             TABELA DE PRECIFICAÇÃO AQUI 👇 !
