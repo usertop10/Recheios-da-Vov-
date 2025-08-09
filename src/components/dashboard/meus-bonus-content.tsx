@@ -110,7 +110,7 @@ export default function MeusBonusContent() {
   };
 
   return (
-    <div className="flex flex-col gap-8 items-center justify-start min-h-[calc(100vh-200px)]">
+    <div className="flex flex-col gap-8 items-center justify-start min-h-[calc(100vh-200px)] pb-8">
       <motion.div 
         className="w-full md:max-w-4xl"
         initial={{ opacity: 0, y: -20 }}
