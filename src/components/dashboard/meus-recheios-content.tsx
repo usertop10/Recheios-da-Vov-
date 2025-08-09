@@ -46,24 +46,6 @@ const ebookModules: Module[] = [
         title: "E-book Recheios Clássicos",
         subtitle: "Capítulo 1",
         isEbook: true,
-    },
-    {
-        id: "ebook-2",
-        title: "E-book Recheios Especiais",
-        subtitle: "Capítulo 2",
-        isEbook: true,
-    },
-    {
-        id: "ebook-3",
-        title: "E-book Coberturas e Decorações",
-        subtitle: "Capítulo 3",
-        isEbook: true,
-    },
-    {
-        id: "ebook-4",
-        title: "E-book Bônus: Marketing para Confeitaria",
-        subtitle: "Capítulo 4",
-        isEbook: true,
     }
 ];
 
@@ -142,7 +124,7 @@ export default function MeusRecheiosContent() {
         animate="visible"
       >
         <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase">
-            vídeo aula dos recheios
+            VÍDEO AULA DOS RECHEIOS
         </h2>
         <div className="space-y-2">
           {videoModules.map((module, index) => (
