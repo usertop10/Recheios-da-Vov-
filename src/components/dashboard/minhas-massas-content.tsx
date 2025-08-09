@@ -215,14 +215,14 @@ export default function MinhasMassasContent() {
             <span>VÍDEO AULA DAS MASSAS</span>
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {videoModules.map((module, index) => (
             <motion.div
               key={module.id}
               variants={itemVariants}
               onClick={() => handleModuleClick(module)}
               className={`border p-3 rounded-xl shadow-md cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
-                selectedModule === module.id ? 'bg-primary shadow-xl text-white border-primary' : 'bg-white border-transparent'
+                selectedModule === module.id ? 'bg-primary shadow-xl text-white border-primary-dark' : 'bg-white border-transparent'
               }`}
             >
               <div className="flex items-center gap-3">
