@@ -44,6 +44,12 @@ const videoModules: Module[] = [
     subtitle: "Módulo 5",
     videoId: "WI3WY_g1BC0",
   },
+  {
+    id: "item-6",
+    title: "RECHEIOS DE CHOCOLATE DE 3 INGREDIENTES",
+    subtitle: "Módulo 6",
+    videoId: "URrmQ_2gW18",
+  },
 ];
 
 const ebookModules: Module[] = [
