@@ -117,7 +117,10 @@ export default function MeusRecheiosContent() {
           </div>
         ) : activeEbook ? (
             <div>
-                 <h2 className="font-headline text-base font-bold text-primary text-center mb-2 uppercase">
+                 <h2 
+                    className="font-headline text-base font-bold text-primary text-center mb-2 uppercase"
+                    style={{ textShadow: '1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000' }}
+                >
                     USE O ZOOM PARA LER OU BAIXE
                 </h2>
                 <div className="aspect-video rounded-lg overflow-hidden shadow-lg w-full">
