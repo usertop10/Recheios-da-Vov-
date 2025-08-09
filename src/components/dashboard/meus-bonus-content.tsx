@@ -15,33 +15,58 @@ interface Module {
 const videoModules: Module[] = [
   {
     id: "item-1",
-    title: "RECHEIO DE NINHO E DE CHOCOLATE",
-    videoId: "MmDofH2-ifU",
+    title: "COPO DA FELICIDADE",
+    videoId: "mw07rI_CIDQ",
   },
   {
     id: "item-2",
-    title: "3 RECHEIOS ALPINOS",
-    videoId: "10CJG3A3oPE",
+    title: "MINI BOLO VULCÃO",
+    videoId: "u0sM4KYVe3g",
   },
   {
     id: "item-3",
-    title: "RECHEIO DE FERRERO ROCHER",
-    videoId: "GsGJlUODOLw",
+    title: "BOLO GELADO 1",
+    videoId: "HeovFL3JMTk",
   },
   {
     id: "item-4",
-    title: "RECHEIO BELGA",
-    videoId: "odeQI4P9nsE",
+    title: "BOLO GELADO 2",
+    videoId: "iWcX_mteW7U",
   },
   {
     id: "item-5",
-    title: "RECHEIOS CORINGA",
-    videoId: "WI3WY_g1BC0",
+    title: "BOLO GELADO 3",
+    videoId: "mZqrmDCZZD0",
   },
   {
     id: "item-6",
-    title: "RECHEIOS DE CHOCOLATE DE 3 INGREDIENTES",
-    videoId: "URrmQ_2gW18",
+    title: "BRIGADEIRÃO GOURMET",
+    videoId: "83owhimQRg8",
+  },
+  {
+    id: "item-7",
+    title: "OVO DE PÁSCOA",
+    videoId: "QK5v9rU8CsE",
+  },
+  {
+    id: "item-8",
+    title: "OVO DE PÁSCOA DE COLHER",
+    videoId: "lEgawe_wBPU",
+  },
+  {
+    id: "item-9",
+    title: "MORANGO DO AMOR",
+    videoId: "DVTqiegfuV0",
+  },
+  {
+    id: "item-10",
+    title: "CHOCOLATE DE DUBAI",
+    videoId: "W9gAReggVgY",
+  },
+  {
+    id: "item-11",
+    title: "4 RECEITAS DE COOKIES",
+    videoId: "gyDHtx5QqEo",
   },
 ];
 
