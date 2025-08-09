@@ -103,10 +103,10 @@ export default function MeusRecheiosContent() {
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${activeVideo}?autoplay=1&rel=0`}
+              src={`https://www.youtube.com/embed/${activeVideo}?rel=0`}
               title="YouTube video player"
               frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             ></iframe>
           </div>
@@ -129,7 +129,7 @@ export default function MeusRecheiosContent() {
       >
         <h2 className="font-headline text-base font-bold text-black text-center mb-2 uppercase flex items-center justify-center gap-2">
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
-            <span>VÍDEO AULA DOS RECHEIOS</span>
+            <span>VÍDEO AULA DAS MASSAS</span>
             <Star className="h-4 w-4 text-primary" fill="hsl(var(--primary))" />
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
