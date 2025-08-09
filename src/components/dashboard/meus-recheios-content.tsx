@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 interface Module {
   id: string;
   title: string;
-  subtitle: string;
   videoId?: string;
   isEbook?: boolean;
 }
@@ -17,37 +16,31 @@ const videoModules: Module[] = [
   {
     id: "item-1",
     title: "RECHEIO DE NINHO E DE CHOCOLATE",
-    subtitle: "Módulo 1",
     videoId: "MmDofH2-ifU",
   },
   {
     id: "item-2",
     title: "3 RECHEIOS ALPINOS",
-    subtitle: "Módulo 2",
     videoId: "10CJG3A3oPE",
   },
   {
     id: "item-3",
     title: "RECHEIO DE FERRERO ROCHER",
-    subtitle: "Módulo 3",
     videoId: "GsGJlUODOLw",
   },
   {
     id: "item-4",
     title: "RECHEIO BELGA",
-    subtitle: "Módulo 4",
     videoId: "odeQI4P9nsE",
   },
   {
     id: "item-5",
     title: "RECHEIOS CORINGA",
-    subtitle: "Módulo 5",
     videoId: "WI3WY_g1BC0",
   },
   {
     id: "item-6",
     title: "RECHEIOS DE CHOCOLATE DE 3 INGREDIENTES",
-    subtitle: "Módulo 6",
     videoId: "URrmQ_2gW18",
   },
 ];
@@ -56,7 +49,6 @@ const ebookModules: Module[] = [
     {
         id: "ebook-1",
         title: "E-book Recheios Clássicos",
-        subtitle: "Capítulo 1",
         isEbook: true,
     }
 ];
@@ -156,7 +148,6 @@ export default function MeusRecheiosContent() {
                 </div>
                 <div className="text-left">
                   <h3 className={`text-sm font-bold ${selectedModule === module.id ? 'text-white' : 'text-black'}`}>{module.title}</h3>
-                  <p className={`text-xs ${selectedModule === module.id ? 'text-pink-200' : 'text-[#666666]'}`}>{module.subtitle}</p>
                 </div>
               </div>
             </motion.div>
@@ -189,8 +180,7 @@ export default function MeusRecheiosContent() {
                         <BookOpen size={18} />
                     </div>
                     <div className="text-left">
-                    <h3 className={`text-sm font-bold ${selectedModule === module.id ? 'text-white' : 'text-black'}`}>{module.title}</h3>
-                    <p className={`text-xs ${selectedModule === module.id ? 'text-pink-200' : 'text-[#666666]'}`}>{module.subtitle}</p>
+                      <h3 className={`text-sm font-bold ${selectedModule === module.id ? 'text-white' : 'text-black'}`}>{module.title}</h3>
                     </div>
                 </div>
                 </motion.div>

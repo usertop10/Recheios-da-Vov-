@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 interface Module {
   id: string;
   title: string;
-  subtitle: string;
   videoId?: string;
   isEbook?: boolean;
 }
@@ -17,121 +16,101 @@ const videoModules: Module[] = [
   {
     id: "item-1",
     title: "MASSA CORINGA",
-    subtitle: "Módulo 1",
     videoId: "sUWUxX6ngZc",
   },
   {
     id: "item-2",
     title: "RED VELVET",
-    subtitle: "Módulo 2",
     videoId: "IvqxNj7_YIk",
   },
   {
     id: "item-3",
     title: "BOLO DE CENOURA",
-    subtitle: "Módulo 3",
     videoId: "L1czIgvo3-I",
   },
   {
     id: "item-4",
     title: "PÃO DE LÓ",
-    subtitle: "Módulo 4",
     videoId: "X_0hvx6yBz4",
   },
   {
     id: "item-5",
     title: "MASSA CHIFFON",
-    subtitle: "Módulo 5",
     videoId: "02S9encHY88",
   },
   {
     id: "item-6",
     title: "BOLO DE CHOCOLATE",
-    subtitle: "Módulo 6",
     videoId: "nROtdaWTED4",
   },
   {
     id: "item-7",
     title: "BROWNIE",
-    subtitle: "Módulo 7",
     videoId: "FDvmmUZezAw",
   },
   {
     id: "item-8",
     title: "MASSA DE COCO",
-    subtitle: "Módulo 8",
     videoId: "Ejx2fxBRp3E",
   },
   {
     id: "item-9",
     title: "BOLO DE PRESTIGIO",
-    subtitle: "Módulo 9",
     videoId: "TyHNuyNEIm4",
   },
   {
     id: "item-10",
     title: "BOLO DE FUBÁ",
-    subtitle: "Módulo 10",
     videoId: "ukXdVZ4DmRw",
   },
   {
     id: "item-11",
     title: "BOLO DE BAUNILHA",
-    subtitle: "Módulo 11",
     videoId: "hoogA7ajcBw",
   },
   {
     id: "item-12",
     title: "BOLO DE 4 LEITES",
-    subtitle: "Módulo 12",
     videoId: "mNiItc-e8Rs",
   },
   {
     id: "item-13",
     title: "BOLO FORMIGUEIRO",
-    subtitle: "Módulo 13",
     videoId: "r4HyR8BzC8U",
   },
   {
     id: "item-14",
     title: "BOLO DE LARANJA",
-    subtitle: "Módulo 14",
     videoId: "buDd7e5wkuA",
   },
   {
     id: "item-15",
     title: "BOLO DE MILHO",
-    subtitle: "Módulo 15",
     videoId: "FZa0OHLBqao",
   },
   {
     id: "item-16",
     title: "BOLO DE FLORESTA NEGRA",
-    subtitle: "Módulo 16",
     videoId: "x_LKnWEBNEA",
   },
   {
     id: "item-17",
     title: "BOLO DE MORANGO",
-    subtitle: "Módulo 17",
     videoId: "zXUvgRmADrw",
   },
   {
     id: "item-18",
     title: "BOLO DE AVELÃ",
-    subtitle: "Módulo 18",
     videoId: "F_aj-zigyKw",
   },
   {
     id: "item-19",
     title: "BOLO NAPOLITANO",
-    subtitle: "Módulo 19",
     videoId: "OXnysd7oA4Q",
   },
   {
     id: "item-20",
     title: "BOLO DE MARMORE",
-    subtitle: "Módulo 20",
     videoId: "yJxDDIPIwPA",
   },
 ];
@@ -231,7 +210,6 @@ export default function MinhasMassasContent() {
                 </div>
                 <div className="text-left">
                   <h3 className={`text-sm font-bold ${selectedModule === module.id ? 'text-white' : 'text-black'}`}>{module.title}</h3>
-                  <p className={`text-xs ${selectedModule === module.id ? 'text-pink-200' : 'text-[#666666]'}`}>{module.subtitle}</p>
                 </div>
               </div>
             </motion.div>

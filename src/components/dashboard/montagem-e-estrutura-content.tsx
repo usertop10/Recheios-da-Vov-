@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 interface Module {
   id: string;
   title: string;
-  subtitle: string;
   videoId?: string;
   isEbook?: boolean;
 }
@@ -17,61 +16,51 @@ const videoModules: Module[] = [
   {
     id: "item-1",
     title: "AULÃO MONTAGEM DE BOLO DE FESTA",
-    subtitle: "Módulo 1",
     videoId: "Ra0przfB2uk",
   },
   {
     id: "item-2",
     title: "AULÃO DECORAÇÂO DE BOLO",
-    subtitle: "Módulo 2",
     videoId: "f8tXg3tUKJQ",
   },
   {
     id: "item-3",
     title: "BLINDAGEM DO BOLO",
-    subtitle: "Módulo 3",
     videoId: "7cFydC_LqGA",
   },
   {
     id: "item-4",
     title: "ALISAMENTO DE BOLO",
-    subtitle: "Módulo 4",
     videoId: "1qbXmhopX5A",
   },
   {
     id: "item-5",
     title: "COMO MONTAR BOLO DE ANDARES",
-    subtitle: "Módulo 5",
     videoId: "eID0eYBrljg",
   },
   {
     id: "item-6",
     title: "TRINAMENTO DE BICO",
-    subtitle: "Módulo 6",
     videoId: "-DASRgGUaqk",
   },
   {
     id: "item-7",
     title: "SUPORTE PARA BOLOS",
-    subtitle: "Módulo 7",
     videoId: "6IjVralOU6I",
   },
   {
     id: "item-8",
     title: "QUANTIDADE DE RECHEIOS 1",
-    subtitle: "Módulo 8",
     videoId: "OJ6CV0mIGUw",
   },
   {
     id: "item-9",
     title: "QUANTIDADE DE RECHEIOS 2",
-    subtitle: "Módulo 9",
     videoId: "-8bQ0UNhRGg",
   },
   {
     id: "item-10",
     title: "DICAS PARA TRANSPORTAR O BOLO",
-    subtitle: "Módulo 10",
     videoId: "ZvFIdMuyf5U",
   },
 ];
@@ -172,7 +161,6 @@ export default function MontagemEEstruturaContent() {
                 </div>
                 <div className="text-left">
                   <h3 className={`text-sm font-bold ${selectedModule === module.id ? 'text-white' : 'text-black'}`}>{module.title}</h3>
-                  <p className={`text-xs ${selectedModule === module.id ? 'text-pink-200' : 'text-[#666666]'}`}>{module.subtitle}</p>
                 </div>
               </div>
             </motion.div>
