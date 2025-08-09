@@ -40,7 +40,7 @@ const videoModules: Module[] = [
   },
   {
     id: "item-5",
-    title: "RECHEIOS BÁSICOS",
+    title: "RECHEIOS CORINGA",
     subtitle: "Módulo 5",
     videoId: "WI3WY_g1BC0",
   },
