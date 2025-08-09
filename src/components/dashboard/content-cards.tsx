@@ -59,7 +59,7 @@ const CardComponent = ({ card, index }: { card: CardData; index: number }) => (
       alt={card.title}
       width={280}
       height={280}
-      className={`w-full h-[280px] ${card.title === 'Montagem e estrutura' ? 'object-contain' : 'object-cover'}`}
+      className="w-full h-[280px] object-cover"
       data-ai-hint={card.image.hint}
     />
     <div className="px-4 pt-2 pb-4 flex flex-col items-center">
