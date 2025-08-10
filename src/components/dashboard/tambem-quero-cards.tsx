@@ -20,6 +20,7 @@ const cardData: CardData[] = [
     image: { src: 'https://i.imgur.com/IJNuEWJ.png', hint: 'fit recipes collage' },
     buttonText: 'Ver produto',
     Icon: ExternalLink,
+    href: 'https://pay.cakto.com.br/igop74e_520109',
   },
   {
     title: 'Especialista em Morango do Amor',
