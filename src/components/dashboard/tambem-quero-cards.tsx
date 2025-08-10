@@ -23,10 +23,11 @@ const cardData: CardData[] = [
     href: 'https://pay.cakto.com.br/igop74e_520109',
   },
   {
-    title: 'Especialista em Morango do Amor',
-    image: { src: 'https://i.imgur.com/qMKDZkQ.png', hint: 'strawberry decorated cake' },
+    title: 'IA Especializada Em Confeitaria',
+    image: { src: 'https://i.imgur.com/ooaOxm1.png', hint: 'AI cake' },
     buttonText: 'Ver produto',
     Icon: ExternalLink,
+    href: 'https://pay.cakto.com.br/vooyq4d_520318',
   },
   {
     title: 'Marmitas Lucrativas em casa',
