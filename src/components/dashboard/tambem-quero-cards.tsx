@@ -30,12 +30,6 @@ const cardData: CardData[] = [
     href: 'https://pay.cakto.com.br/vooyq4d_520318',
   },
   {
-    title: 'Marmitas Lucrativas em casa',
-    image: { src: 'https://i.imgur.com/6bH7XAR.png', hint: 'stacked lunch boxes' },
-    buttonText: 'Ver produto',
-    Icon: ExternalLink,
-  },
-  {
     title: '+ de 150 receitas de Airfryer',
     image: { src: 'https://i.imgur.com/PViLdEA.png', hint: 'pink airfryer dishes' },
     buttonText: 'Ver produto',
