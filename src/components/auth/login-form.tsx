@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -10,20 +11,30 @@ import { useToast } from '@/hooks/use-toast';
 import { Heart, Lock, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginForm() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const { toast, dismiss } = useToast();
   const router = useRouter();
 
   const handleLogin = () => {
-    const { id } = toast({
-      title: 'Entrando... Login... 🚀',
-      description: 'Estamos preparando seu acesso ao conteúdo exclusivo. ✨',
-    });
+    if (email === 'confeiteiralurdes@gmail.com' && password === 'meuproduto2025') {
+      const { id } = toast({
+        title: 'Entrando... Login... 🚀',
+        description: 'Estamos preparando seu acesso ao conteúdo exclusivo. ✨',
+      });
 
-    setTimeout(() => {
-      router.push('/dashboard');
-      dismiss(id);
-    }, 2000);
+      setTimeout(() => {
+        router.push('/dashboard');
+        dismiss(id);
+      }, 2000);
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Erro de Autenticação',
+        description: 'E-mail ou senha incorretos. Por favor, tente novamente.',
+      });
+    }
   };
 
   return (
@@ -36,13 +47,27 @@ export default function LoginForm() {
       <CardContent className="px-8 pt-6 space-y-6">
         <div className="space-y-2">
           <Label htmlFor="email" className="text-[#666666] font-body">E-mail</Label>
-          <Input id="email" type="email" placeholder="seuemail@exemplo.com" className="rounded-[8px] border-2 border-[#FF69B4] placeholder:text-[#CCCCCC] focus-visible:ring-[#FF1493]" />
+          <Input 
+            id="email" 
+            type="email" 
+            placeholder="seuemail@exemplo.com" 
+            className="rounded-[8px] border-2 border-[#FF69B4] placeholder:text-[#CCCCCC] focus-visible:ring-[#FF1493]"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="password" className="text-[#666666] font-body">Senha</Label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[#CCCCCC]" />
-            <Input id="password" type={showPassword ? 'text' : 'password'} placeholder="********" className="rounded-[8px] border-2 border-[#FF69B4] pl-10 placeholder:text-[#CCCCCC] focus-visible:ring-[#FF1493]" />
+            <Input 
+              id="password" 
+              type={showPassword ? 'text' : 'password'} 
+              placeholder="********" 
+              className="rounded-[8px] border-2 border-[#FF69B4] pl-10 placeholder:text-[#CCCCCC] focus-visible:ring-[#FF1493]"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
             <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 focus:outline-none focus:ring-2 focus:ring-ring rounded-sm">
               {showPassword ? <EyeOff className="h-5 w-5 text-[#CCCCCC]" /> : <Eye className="h-5 w-5 text-[#CCCCCC]" />}
             </button>
@@ -58,3 +83,4 @@ export default function LoginForm() {
     </Card>
   );
 }
+
